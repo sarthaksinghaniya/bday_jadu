@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #07050c;
+    color: #ece6f8;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(circle at 50% 0%, #1a0f2e 0%, #0b0714 45%, #06040a 100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07050c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.45);
+}
+
+/* Lightweight CSS star & ember drift */
+@keyframes driftSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.15);
+    opacity: 0.65;
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes pulseAura {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.06);
+  }
+}
+
+.animate-drift-slow {
+  animation: driftSlow var(--drift-duration, 9s) ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+.animate-float-gentle {
+  animation: floatGentle var(--float-duration, 7s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.animate-pulse-aura {
+  animation: pulseAura 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drift-slow,
+  .animate-float-gentle,
+  .animate-pulse-aura {
+    animation: none !important;
+  }
+}
+
+/* Dark vintage paper texture without external image assets */
+.vintage-paper {
+  background-color: #14101d;
+  background-image:
+    radial-gradient(at 20% 15%, rgba(139, 92, 246, 0.12) 0px, transparent 55%),
+    radial-gradient(at 80% 85%, rgba(192, 132, 252, 0.08) 0px, transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 34px
+    );
+}
+
+.diary-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 15, 36, 0.84) 0%,
+    rgba(13, 9, 22, 0.92) 100%
+  );
+  box-shadow:
+    0 25px 70px -20px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(216, 180, 254, 0.14);
+}
